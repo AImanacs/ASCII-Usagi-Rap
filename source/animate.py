@@ -10,9 +10,12 @@ import numpy as np
 import os
 import time
 from just_playback import Playback
+from pathlib import Path
 
 HOME = os.path.expanduser('~')
 UP = "\033[F"
+
+os.chdir(Path(__file__).resolve().parent) #Ok this isn't the MOST robust but it'll be ok. Probably.
 
 # Takes in a print, outputs the image resized to terminal dimensions
 def terminify(img):
