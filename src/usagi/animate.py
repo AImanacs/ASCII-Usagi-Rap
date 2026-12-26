@@ -42,7 +42,7 @@ def printout(img,fill='o'):
 
 # Takes in a print number, empties the terminal and moves the character to the start, draws the print on the terminal, moves back the cursor, waits "delay" seconds before returning (default 0.1)
 def draw(index : int, delay=0.1):
-    pth = "../prints/print" + str(index) + ".png"
+    pth = "prints/print" + str(index) + ".png"
     drawimg = terminify(Image.open(pth))
     cols, rows = os.get_terminal_size()
     clear_screen = UP*(rows+1) + (" "*cols + "\n")*rows + UP*(rows+1)
@@ -58,7 +58,7 @@ def draw(index : int, delay=0.1):
 
 def main():
 
-    playback = Playback("../audio/usagi_rap_audio.mp3")
+    playback = Playback("audio/usagi_rap_audio.mp3")
     playback.play()
 
     print('\033[?25l', end="") # Disables cursor blinking
@@ -71,7 +71,3 @@ def main():
 
     print('\033[?25h', end="")
     print("\n"*3) # Gives a little bit of space before next prompt
-
-
-
-main()
