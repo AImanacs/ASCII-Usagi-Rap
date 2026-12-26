@@ -9,6 +9,7 @@ from PIL import Image
 import numpy as np
 import os
 import time
+from just_playback import Playback
 
 HOME = os.path.expanduser('~')
 UP = "\033[F"
@@ -53,11 +54,17 @@ def draw(index : int, delay=0.1):
 
 
 def main():
-    
+
+    playback = Playback("../audio/usagi_rap_audio.mp3")
+    playback.play()
+
     print('\033[?25l', end="") # Disables cursor blinking
 
     for i in range(50):
         draw(i)
+
+    while playback.active:
+        time.sleep(0.1)
 
     print('\033[?25h', end="")
     print("\n"*3) # Gives a little bit of space before next prompt
