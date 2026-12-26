@@ -16,22 +16,25 @@ UP = "\033[F"
 # Takes in a print, outputs the image resized to terminal dimensions
 def terminify(img):
     cols, rows = os.get_terminal_size()
-    imrows, imcols = img.size
-    scaler = min((cols/imcols), (rows/imrows))
-    resized = img.resize((int(scaler*cols),int(scaler*rows)))
+    imcols, imrows = img.size
+    scaler = (min((cols/imcols), (rows/imrows))) 
+    resized = img.resize((int(scaler*imcols),int(scaler*imrows/2))) # Ok. This is the black magic part. So the characters are narrower than the newlines are tall. So by converting pixels to characters, we
+                                                                    # naturally get a little stretch vertically. So we want our resized image to be a little squashed vertically in pixels, so when it is
+                                                                    # converted to newlines it stretches out. So we do scale it, but we scale the rows down even further. I found that a factor of 1/2 worked
+                                                                    # pretty well and so I kept that.
     return resized
 
 # Takes an image. For each pixel in the image, if it corresponds to a totally black pixel, print " ". Otherwise, print the fill character.
-def printout(img,fill='#'):
-    #TODO: Improve speed
-    printarr = np.asarray(img).mean(axis=2)
-    for row in range(printarr.shape[0]):
-       for col in range(printarr.shape[1]):
+def printout(img,fill='o'):
+    printarr = np.asarray(img).max(axis=2)
+    numrows, numcols = printarr.shape
+    for row in range(numrows):
+        for col in range(numcols):
             if printarr[row][col] == 0:
                 print(" ",end="")
             else:
                 print(fill,end="")
-       print("\n")
+        print("\n")
 
 # Takes in a print number, empties the terminal and moves the character to the start, draws the print on the terminal, moves back the cursor, waits "delay" seconds before returning (default 0.1)
 def draw(index : int, delay=0.1):
@@ -40,15 +43,11 @@ def draw(index : int, delay=0.1):
     cols, rows = os.get_terminal_size()
     clear_screen = UP*(rows+1) + (" "*cols + "\n")*rows + UP*(rows+1)
    
-    #TODO: delete after testing
-    savepth = HOME + "/Documents/usagi_rap/prints/cache" + str(index) + ".png"
-    drawimg.save(savepth)
-
     print(clear_screen) # Now the screen is cleared
 
     printout(drawimg)
 
-    time.sleep(0.1)
+    time.sleep(delay)
 
     return True
 

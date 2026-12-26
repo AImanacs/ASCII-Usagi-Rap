@@ -4,3 +4,4 @@ import time
 import os
 
 print(os.get_terminal_size())
+print(int(3.6))
