@@ -1,2 +1,5 @@
-Requires recent python, numpy, and PILlow
-Requires a terminal or terminal emulator which supports ANSI escape codes
+Type "usagi" to get a short clip of Usagi rapping in your terminal!
+
+To install this project, follow the instructions:
+
+##TODO##
