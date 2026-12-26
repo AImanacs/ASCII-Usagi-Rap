@@ -38,7 +38,7 @@ def printout(img,fill='o'):
 
 # Takes in a print number, empties the terminal and moves the character to the start, draws the print on the terminal, moves back the cursor, waits "delay" seconds before returning (default 0.1)
 def draw(index : int, delay=0.1):
-    pth = HOME + "/Documents/usagi_rap/prints/print" + str(index) + ".png"
+    pth = "../prints/print" + str(index) + ".png"
     drawimg = terminify(Image.open(pth))
     cols, rows = os.get_terminal_size()
     clear_screen = UP*(rows+1) + (" "*cols + "\n")*rows + UP*(rows+1)
