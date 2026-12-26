@@ -16,7 +16,7 @@ UP = "\033[F"
 # Takes in a print, outputs the image resized to terminal dimensions
 def terminify(img):
     cols, rows = os.get_terminal_size()
-    imcols, imrows = img.size
+    imrows, imcols = img.size
     scaler = min((cols/imcols), (rows/imrows))
     resized = img.resize((int(scaler*cols),int(scaler*rows)))
     return resized
