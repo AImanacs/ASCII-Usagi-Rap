@@ -56,5 +56,21 @@ for i in range(54,56):
 # prints 0-49, inclusive
 for i in range(50):
     pth = HOME + "/Documents/usagi_rap/prints/print" + str(i) + ".png"
-    arr = np.asarray(Image.open(pth)).mean(axis=2) # Now every cell is 255 or 0
+    imarr = np.asarray(Image.open(pth))
+    arr = imarr.mean(axis=2) # Now every cell is 255 or 0
     
+    # Compute max for every row. Take the indices which have the maximum value. The first one is the top of the image (trow) the last one is the bottom (brow)
+    rows = np.max(arr,axis=1)
+    white_row_indices = np.where(rows == rows.max())[0]
+    trow, brow = white_row_indices[0], white_row_indices[-1]
+
+    # Now for columns
+    cols = np.max(arr,axis=0)
+    white_col_indices = np.where(cols == cols.max())[0]
+    lcol, rcol = white_col_indices[0], white_col_indices[-1]
+
+    # Now crop the image between (lcol, trow) and (rcol, brow)
+    imarr = imarr[trow:brow+1, lcol:rcol+1, :]
+    im = Image.fromarray(imarr)
+    im.save(pth)
+
