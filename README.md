@@ -6,6 +6,8 @@ into your terminal:
 uv tool install git+https://github.com/AImanacs/ASCII-Usagi-Rap.git
 ```
 
+If you don't have uv, you'll need to install it with the package manager of your choice. On a macbook, that'll probably be homebrew or curl.
+
 Enjoy!
 
 
