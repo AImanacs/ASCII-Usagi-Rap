@@ -3,7 +3,7 @@ This miniproject prints Usagi rapping in your terminal! Check out "demo.mov" for
 into your terminal:
 
 ```console
-$ uv tool install git+https://github.com/AImanacs/ASCII-Usagi-Rap.git
+uv tool install git+https://github.com/AImanacs/ASCII-Usagi-Rap.git
 ```
 
 Enjoy!
